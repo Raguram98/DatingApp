@@ -1,21 +1,38 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit, Signal, signal } from '@angular/core';
+import { Nav } from "../layout/nav/nav";
+import { AccountService } from '../core/services/account-service';
+import { lastValueFrom } from 'rxjs';
+import { Home } from "../features/home/home";
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [Nav, Home],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App implements OnInit{
-  private http = inject(HttpClient);;  
+  private accountService = inject(AccountService);
+  private http = inject(HttpClient);  
   protected readonly title = 'Dating app';
   protected members = signal<any>([]);  
-  ngOnInit(): void {
-    this.http.get('https://localhost:5001/api/members').subscribe({
-      next: response => this.members.set(response),
-      error: error => console.log(error),
-      complete: () => console.log("completed the http request")
-    })
+  async ngOnInit() {
+    this.members.set(await this.getMembers())
+    this.setCurrentUser();
+  }
+
+  setCurrentUser(){
+    const userString = localStorage.getItem('user');
+    if(!userString) return;
+    const user = JSON.parse(userString);
+    this.accountService.currentUser.set(user);
+  }
+
+  async getMembers(){
+    try{
+      return lastValueFrom(this.http.get('https://localhost:5001/api/members'));
+    } catch(error){
+      throw error;
+    }
   }
 }
