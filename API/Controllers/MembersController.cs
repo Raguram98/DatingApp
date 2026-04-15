@@ -8,7 +8,6 @@ namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class MembersController(AppDbContext context) : ControllerBase
     {
         [HttpGet]
@@ -18,6 +17,7 @@ namespace API.Controllers
             return members;
         } 
 
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<ActionResult<AppUser>> GetMenber(string id)
         {
