@@ -1,29 +1,40 @@
-using API.Data;
+using API.DTOs;
 using API.Entities;
+using API.Intefaces;
+using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-
+            
 namespace API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
-    public class MembersController(AppDbContext context) : ControllerBase
+    public class MembersController(IMemberRepository memberRepository, IMapper mapper) : ControllerBase
     {
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<AppUser>>> GetMembers()
+        public async Task<ActionResult<IReadOnlyList<Member>>> GetMembers()
         {
-            var members = await context.Users.ToListAsync();
-            return members;
+            var members = await memberRepository.GetMembersAsync();
+            return Ok(mapper.Map<IReadOnlyList<MemberDto>>(members));
         } 
-
-        [Authorize]
+ 
         [HttpGet("{id}")]
-        public async Task<ActionResult<AppUser>> GetMenber(string id)
+        public async Task<ActionResult<Member>> GetMember(string id)
         {
-            var member = await context.Users.FindAsync(id);
+            var member = await memberRepository.GetMemberByIdAsync(id);
+ 
+            if(member is not null) return Ok(mapper.Map<MemberDto>(member));
 
-            if(member is not null) return member;
+            return NotFound();
+        }
+
+        [HttpGet("{id}/photos")]
+        public async Task<ActionResult<IReadOnlyList<Photo>>> GetPhotosForMember(string id)
+        {
+            var photos = await memberRepository.GetPhotosForMemberAsync(id);
+
+            if(photos is not null) return Ok(mapper.Map<IReadOnlyList<PhotoDto>>(photos));
 
             return NotFound();
         }
