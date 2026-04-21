@@ -1,6 +1,6 @@
 using System;
 using API.Entities;
-using API.Intefaces;
+using API.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Data;

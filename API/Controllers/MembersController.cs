@@ -1,6 +1,6 @@
 using API.DTOs;
 using API.Entities;
-using API.Intefaces;
+using API.Interfaces;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
