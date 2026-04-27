@@ -23,9 +23,9 @@ export class ToastService {
     if(!toastContainer) return;
 
     const toast = document.createElement('div');
-    toast.classList.add('alert', alertClass, 'shadow-lg');
+    toast.classList.add('alert', alertClass, 'shadow-lg', 'w-72', 'flex', 'justify-between', 'items-center');
     toast.innerHTML = `
-      <span>${message}</span>
+      <span class="text-white">${message}</span>
       <button class="ml-4 btn btn-sm btn-ghost">x</button>
     `;
     
