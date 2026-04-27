@@ -12,9 +12,9 @@ public class MemberRepository(AppDbContext context) : IMemberRepository
         return await context.Members.FindAsync(id);
     }
 
-    public async Task<IReadOnlyList<Member>> GetMembersAsync()
+    public async Task<IReadOnlyList<Member>> GetMembersExceptAsync(string excludeMemberId)
     {
-    return await context.Members.ToListAsync();
+        return await context.Members.Where(m => m.Id != excludeMemberId).ToListAsync();
     }
 
     public async Task<IReadOnlyList<Photo>> GetPhotosForMemberAsync(string memberId)

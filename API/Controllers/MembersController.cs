@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using API.DTOs;
 using API.Entities;
 using API.Interfaces;
@@ -15,7 +16,8 @@ namespace API.Controllers
         [HttpGet]
         public async Task<ActionResult<IReadOnlyList<Member>>> GetMembers()
         {
-            var members = await memberRepository.GetMembersAsync();
+            var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var members = await memberRepository.GetMembersExceptAsync(currentUserId!);
             return Ok(mapper.Map<IReadOnlyList<MemberDto>>(members));
         } 
  
