@@ -1,18 +1,107 @@
-<div class="card bg-base-100 w-1/2 mx-auto flex flex-col p-6 rounded-lg shadow-lg">
-    <div class="card-title justify-center text-3xl text-primary">Sign in</div>
-    <div class="card-body w-full">
-        <form #registerForm="ngForm" class="flex flex-col gap-4 w-full" (ngSubmit)="register()">
-            <input class="input w-full" name="email"
-                [(ngModel)]="creds.email" placeholder="Email">
-            <input class="input w-full" name="DisplayName"
-                [(ngModel)]="creds.displayName" placeholder="Display name">
-            <input type="password" name="password" class="input w-full"
-                [(ngModel)]="creds.password" placeholder="Password">
-            
-            <div class="flex items-center justify-end gap-3">
-                <button (click)="cancel()" type="button" class="btn">Cancel</button>
-                <button class="btn btn-primary" type="submit">Register</button>
+<div class="card bg-base-100 w-full max-w-md mx-auto shadow-xl rounded-2xl overflow-hidden">
+    
+    <!-- Header -->
+    <div class="bg-primary px-8 py-6">
+        <h2 class="text-2xl font-bold text-primary-content text-center tracking-wide">Create Account</h2>
+        <p class="text-primary-content/70 text-center text-sm mt-1">Join us today</p>
+    </div>
+
+    <div class="card-body px-8 py-6 gap-5">
+        <form #registerForm="ngForm" class="flex flex-col gap-5 w-full" (ngSubmit)="register()">
+
+            <!-- Email -->
+            <div class="flex flex-col gap-1">
+                <label class="floating-label">
+                    <span class="text-base-content/60 text-sm">Email address</span>
+                    <input class="input input-bordered w-full focus:input-primary transition-all" 
+                        name="email" 
+                        [(ngModel)]="creds.email" 
+                        placeholder="Email address" 
+                        required email 
+                        #emailField="ngModel">
+                </label>
+                @if(emailField.errors?.['required'] && emailField.touched){
+                    <span class="text-error text-xs flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        Email is required.
+                    </span>
+                }
+                @if(emailField.errors?.['email'] && emailField.touched){
+                    <span class="text-error text-xs flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        Please enter a valid email address.
+                    </span>
+                }
             </div>
-        </form>  
+
+            <!-- Display Name -->
+            <div class="flex flex-col gap-1">
+                <label class="floating-label">
+                    <span class="text-base-content/60 text-sm">Display name</span>
+                    <input class="input input-bordered w-full focus:input-primary transition-all" 
+                        name="DisplayName" 
+                        [(ngModel)]="creds.displayName" 
+                        placeholder="Display name" 
+                        required 
+                        #displayNameField="ngModel">
+                </label>
+                @if(displayNameField.errors?.['required'] && displayNameField.touched){
+                    <span class="text-error text-xs flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        Display name is required.
+                    </span>
+                }
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1">
+                <label class="floating-label">
+                    <span class="text-base-content/60 text-sm">Password</span>
+                    <input type="password" 
+                        name="password" 
+                        class="input input-bordered w-full focus:input-primary transition-all" 
+                        [(ngModel)]="creds.password" 
+                        placeholder="Password" 
+                        required minlength="5" 
+                        #passwordField="ngModel">
+                </label>
+                @if(passwordField.errors?.['required'] && passwordField.touched){
+                    <span class="text-error text-xs flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        Password is required.
+                    </span>
+                }
+                @if(passwordField.errors?.['minlength'] && passwordField.touched){
+                    <span class="text-error text-xs flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        Password must be at least 5 characters.
+                    </span>
+                }
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center justify-between pt-2">
+                <button (click)="cancel()" type="button" 
+                    class="btn btn-ghost text-base-content/60 hover:text-base-content">
+                    Cancel
+                </button>
+                <button type="submit" 
+                    class="btn btn-primary px-8"
+                    [disabled]="registerForm.invalid">
+                    Create Account
+                </button>
+            </div>
+
+        </form>
     </div>
 </div>
