@@ -20,5 +20,5 @@ public class Member
     public List<Photo> Photos { get; set; } = [];
     
     [ForeignKey(nameof(Id))]
-    public AppUser AppUser { get; set; } = null!;
+    public AppUser User { get; set; } = null!;
 }

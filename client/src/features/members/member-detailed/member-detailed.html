@@ -1,10 +1,10 @@
-@if(member(); as member) {
+@if(memberService.member(); as member) {
 <div class="flex gap-8">
   <div class="card bg-base-100 flex flex-col h-[85vh] w-1/4">
     <img src="{{member.imageUrl || '/user.png'}}" alt="image of {{member.displayName}}"
       class="rounded-full mx-10 mt-3 object-cover">
     <div class="card-body">
-      <div class="flex flex-col item-center">
+      <div class="flex flex-col items-center">
         <div class="flex text-2xl text-primary">
           {{member.displayName}}, {{member.dateOfBirth | age}}
         </div>
@@ -27,11 +27,22 @@
     </div>
   </div>
 
-<div class="card bg-base-100 w-3/4 p-6">
-  <h3 class="card-title text-3xl text-primary">{{title()}}</h3>
-  <div class="divider"></div>
-  <router-outlet></router-outlet>
-</div>
+  <div class="card bg-base-100 w-3/4 p-6">
+    <div class="flex justify-between items-center">
+      <h3 class="card-title text-3xl text-primary">{{title()}}</h3>
+      @if(isCurrentUser()){
+        @if(route.firstChild?.snapshot?.title === 'Profile'){
+          <button
+            (click)="memberService.isEditMode.set(!memberService.isEditMode())"
+            class="btn btn-outline btn-primary w-20">
+            {{memberService.isEditMode() ? 'Cancel' : 'Edit'}}
+          </button>
+        }
+      }
+    </div>
+    <div class="divider"></div>
+    <router-outlet></router-outlet>
+  </div>
 
 </div>
 } @else{

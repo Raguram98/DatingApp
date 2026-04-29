@@ -1,6 +1,8 @@
 using System;
+using API.DTOs;
 using API.Entities;
 using API.Interfaces;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Data;
@@ -17,6 +19,11 @@ public class MemberRepository(AppDbContext context) : IMemberRepository
         return await context.Members.Where(m => m.Id != excludeMemberId).ToListAsync();
     }
 
+    public async Task<Member?> GetMemberUpdateAsync(string id)
+    {
+        return await context.Members.Include(x => x.User).SingleOrDefaultAsync(x => x.Id == id);
+    }
+
     public async Task<IReadOnlyList<Photo>> GetPhotosForMemberAsync(string memberId)
     {
         return await context.Members
@@ -30,7 +37,7 @@ public class MemberRepository(AppDbContext context) : IMemberRepository
         return await context.SaveChangesAsync() > 0;
     }
 
-    public void UpdateMemberAsync(Member member)
+    public void UpdateMember(Member member)
     {
         context.Entry(member).State = EntityState.Modified;
     }
