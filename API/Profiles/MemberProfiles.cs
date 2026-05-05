@@ -12,5 +12,6 @@ public class MemberProfiles : Profile
         CreateMap<Member, MemberDto>();
         CreateMap<MemberDto, Member>();
         CreateMap<Photo, PhotoDto>();
+        CreateMap<PhotoDto, Photo>();
     }
 }
